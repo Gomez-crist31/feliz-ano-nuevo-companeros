@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Feliz Año Nuevo, compañeros — Cristian Gomez</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+        color: #f6ecd7;
+        background:
+          radial-gradient(1100px 520px at 50% -8%, rgba(64, 84, 160, 0.55), transparent 65%),
+          radial-gradient(800px 420px at 88% 18%, rgba(146, 64, 110, 0.28), transparent 65%),
+          radial-gradient(700px 500px at 8% 72%, rgba(23, 94, 94, 0.30), transparent 65%),
+          linear-gradient(180deg, #070d24 0%, #0b1330 46%, #131038 78%, #1a1233 100%);
+        overflow-x: hidden;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      #sky {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .moon {
+        position: fixed;
+        top: 64px;
+        right: 7vw;
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 36% 34%, #fffbe9, #f3dfa7 58%, #dfc07c);
+        box-shadow: 0 0 34px 10px rgba(243, 223, 167, 0.35);
+        z-index: 0;
+        pointer-events: none;
+      }
+      .moon::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 66% 58%, rgba(190, 160, 95, 0.35) 0 6px, transparent 7px),
+          radial-gradient(circle at 44% 72%, rgba(190, 160, 95, 0.28) 0 4px, transparent 5px),
+          radial-gradient(circle at 58% 30%, rgba(190, 160, 95, 0.25) 0 3px, transparent 4px);
+      }
+      .wrap {
+        position: relative;
+        z-index: 1;
+        max-width: 1020px;
+        margin: 0 auto;
+        padding: 0 20px 72px;
+      }
+
+      /* ---------- top bar: signature + music ---------- */
+      .topbar {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 20px 2px 0;
+      }
+      .signature {
+        font-family: "Great Vibes", cursive;
+        font-size: clamp(2rem, 6vw, 2.7rem);
+        line-height: 1.05;
+        color: #f2cf7e;
+        text-shadow: 0 2px 18px rgba(242, 207, 126, 0.35);
+        transform: rotate(-3deg);
+        transform-origin: left center;
+        white-space: nowrap;
+      }
+      .signature small {
+        display: block;
+        font-family: "Source Sans 3", system-ui, sans-serif;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(246, 236, 215, 0.62);
+        margin-bottom: 2px;
+        transform: rotate(3deg);
+      }
+      .music-btn {
+        flex: 0 0 auto;
+        min-height: 44px;
+        min-width: 44px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(242, 207, 126, 0.45);
+        background: rgba(10, 16, 42, 0.55);
+        color: #f6ecd7;
+        font: inherit;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        backdrop-filter: blur(6px);
+      }
+      .music-btn:hover { border-color: rgba(242, 207, 126, 0.85); }
+      .music-btn:focus-visible, .box-card:focus-visible, .btn:focus-visible {
+        outline: 3px solid #f2cf7e;
+        outline-offset: 3px;
+      }
+      .music-btn .note { font-size: 1.1rem; line-height: 1; }
+
+      /* ---------- hero ---------- */
+      .hero { text-align: center; padding: 34px 0 8px; }
+      .hero .for {
+        margin: 0 0 10px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: #9fd8d2;
+      }
+      h1 {
+        margin: 0;
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 900;
+        font-size: clamp(2.7rem, 9vw, 5.2rem);
+        line-height: 1.04;
+        color: #fff7e2;
+        text-shadow: 0 4px 34px rgba(0, 0, 0, 0.45);
+      }
+      .year {
+        margin: 6px 0 0;
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(2.2rem, 7vw, 3.6rem);
+        letter-spacing: 0.34em;
+        text-indent: 0.34em;
+        background: linear-gradient(180deg, #ffe9ad, #e9b84f 55%, #b97f22);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .hero .sub {
+        margin: 18px auto 0;
+        max-width: 560px;
+        font-size: clamp(1.05rem, 3vw, 1.25rem);
+        line-height: 1.55;
+        color: rgba(246, 236, 215, 0.88);
+      }
+      .hero .hint {
+        margin: 26px 0 0;
+        font-weight: 700;
+        color: #f2cf7e;
+        font-size: 1.02rem;
+      }
+      .progress {
+        margin: 12px 0 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        color: rgba(246, 236, 215, 0.75);
+        font-size: 0.95rem;
+      }
+      .dots { display: inline-flex; gap: 7px; }
+      .dots i {
+        width: 11px; height: 11px; border-radius: 50%;
+        border: 2px solid rgba(242, 207, 126, 0.7);
+        display: block;
+        transition: background 0.35s ease, transform 0.35s ease;
+      }
+      .dots i.on { background: #f2cf7e; transform: scale(1.18); }
+
+      /* ---------- gift boxes ---------- */
+      .boxes {
+        margin-top: 34px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .box-card {
+        appearance: none;
+        border: none;
+        background: transparent;
+        padding: 30px 20px 24px;
+        text-align: center;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        min-height: 44px;
+        transition: transform 0.3s ease;
+      }
+      .box-card:hover { transform: translateY(-3px); }
+      .box-card.open {
+        cursor: default;
+      }
+      .box-card.open:hover { transform: none; }
+
+      .gift {
+        display: block;
+        position: relative;
+        width: 104px;
+        height: 108px;
+        margin: 6px auto 18px;
+      }
+      .gift .body {
+        position: absolute;
+        left: 8px; right: 8px; bottom: 0;
+        height: 72px;
+        border-radius: 8px 8px 12px 12px;
+        background: var(--box, #8e2f45);
+        box-shadow: inset 0 -14px 24px rgba(0,0,0,0.28), 0 14px 26px rgba(0,0,0,0.35);
+        overflow: hidden;
+      }
+      .gift .body::before {
+        content: "";
+        position: absolute;
+        top: 0; bottom: 0; left: 50%;
+        width: 18px;
+        transform: translateX(-50%);
+        background: linear-gradient(90deg, #d9a93f, #ffe9ad, #d9a93f);
+      }
+      .gift .lid {
+        position: absolute;
+        left: 0; right: 0; top: 22px;
+        height: 24px;
+        border-radius: 8px;
+        background: var(--lid, #a83a54);
+        box-shadow: inset 0 -8px 14px rgba(0,0,0,0.25), 0 6px 14px rgba(0,0,0,0.3);
+        transition: transform 0.55s cubic-bezier(0.2, 1.4, 0.4, 1), opacity 0.4s ease;
+        z-index: 2;
+      }
+      .gift .lid::before {
+        content: "";
+        position: absolute;
+        top: 0; bottom: 0; left: 50%;
+        width: 18px;
+        transform: translateX(-50%);
+        background: linear-gradient(90deg, #d9a93f, #ffe9ad, #d9a93f);
+      }
+      .gift .bow {
+        position: absolute;
+        top: 0; left: 50%;
+        width: 56px; height: 28px;
+        transform: translateX(-50%);
+        transition: transform 0.55s cubic-bezier(0.2, 1.4, 0.4, 1), opacity 0.4s ease;
+        z-index: 3;
+      }
+      .gift .bow::before, .gift .bow::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        width: 26px; height: 20px;
+        border: 6px solid #e9b84f;
+        border-radius: 50%;
+      }
+      .gift .bow::before { left: 0; transform: rotate(-24deg); }
+      .gift .bow::after { right: 0; transform: rotate(24deg); }
+      .gift .glow {
+        position: absolute;
+        left: 50%; top: 26px;
+        width: 70px; height: 44px;
+        transform: translateX(-50%) scale(0.4);
+        border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(255, 233, 173, 0.95), rgba(255, 233, 173, 0));
+        opacity: 0;
+        transition: opacity 0.5s ease, transform 0.5s ease;
+        z-index: 1;
+        pointer-events: none;
+      }
+      .box-card.open .lid { transform: translate(-34px, -30px) rotate(-24deg); }
+      .box-card.open .bow { transform: translate(calc(-50% - 34px), -42px) rotate(-24deg); opacity: 0.9; }
+      .box-card.open .glow { opacity: 1; transform: translateX(-50%) scale(1.25); }
+      .box-card:not(.open) .gift { animation: bob 2.6s ease-in-out infinite; }
+      .box-card:nth-child(2):not(.open) .gift { animation-delay: 0.4s; }
+      .box-card:nth-child(3):not(.open) .gift { animation-delay: 0.8s; }
+      @keyframes bob {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-6px); }
+      }
+
+      .box-label {
+        display: block;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: #fff7e2;
+        margin: 0;
+      }
+      .box-action {
+        margin: 6px 0 0;
+        font-size: 0.92rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(246, 236, 215, 0.6);
+      }
+      .wish {
+        margin: 0;
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(8px);
+        transition: max-height 0.6s ease, opacity 0.6s ease, transform 0.6s ease, margin 0.6s ease;
+        line-height: 1.55;
+        font-size: 1.02rem;
+        color: rgba(255, 247, 226, 0.94);
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+      }
+      .box-card.open .wish { max-height: 220px; opacity: 1; transform: none; margin-top: 12px; }
+      .box-card.open .box-action { color: #9fd8d2; }
+
+      /* ---------- final letter ---------- */
+      .letter {
+        margin-top: 44px;
+        border: none;
+        background: transparent;
+        padding: clamp(28px, 6vw, 48px);
+        text-align: center;
+        opacity: 0;
+        transform: translateY(26px);
+        pointer-events: none;
+        transition: opacity 0.8s ease, transform 0.8s ease;
+      }
+      .letter.show { opacity: 1; transform: none; pointer-events: auto; }
+      .letter .sparkle { color: #f2cf7e; font-size: 1.3rem; letter-spacing: 0.6em; text-indent: 0.6em; }
+      .letter h2 {
+        margin: 10px 0 18px;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(1.7rem, 5vw, 2.3rem);
+        color: #fff7e2;
+      }
+      .letter p {
+        margin: 0 auto 16px;
+        max-width: 620px;
+        font-size: clamp(1.05rem, 3vw, 1.18rem);
+        line-height: 1.65;
+        color: rgba(255, 247, 226, 0.94);
+      }
+      .letter .sign {
+        margin-top: 26px;
+        font-family: "Great Vibes", cursive;
+        font-size: clamp(2.4rem, 7vw, 3.2rem);
+        color: #f2cf7e;
+        transform: rotate(-2deg);
+      }
+      .actions {
+        margin-top: 30px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+      }
+      .btn {
+        min-height: 48px;
+        padding: 13px 24px;
+        border-radius: 999px;
+        font: inherit;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        border: 1px solid rgba(242, 207, 126, 0.55);
+        transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      }
+      .btn:active { transform: scale(0.97); }
+      .btn-gold {
+        background: linear-gradient(180deg, #ffe9ad, #e9b84f);
+        color: #3a2703;
+        border-color: transparent;
+        box-shadow: 0 10px 26px rgba(233, 184, 79, 0.3);
+      }
+      .btn-ghost { background: rgba(10, 16, 42, 0.5); color: #f6ecd7; }
+      .btn-ghost:hover { border-color: rgba(242, 207, 126, 0.9); }
+      .copied {
+        margin: 14px 0 0;
+        min-height: 1.4em;
+        font-weight: 700;
+        color: #9fd8d2;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .copied.show { opacity: 1; }
+
+      .skyline {
+        position: relative;
+        z-index: 1;
+        margin-top: 56px;
+        height: 74px;
+        background:
+          linear-gradient(180deg, transparent 0 30px, #05081a 30px),
+          repeating-linear-gradient(90deg, #05081a 0 54px, transparent 54px 66px);
+        -webkit-mask-image: linear-gradient(180deg, transparent, #000 34px);
+        mask-image: linear-gradient(180deg, transparent, #000 34px);
+        opacity: 0.85;
+        pointer-events: none;
+      }
+
+      @media (max-width: 700px) {
+        .boxes { grid-template-columns: 1fr; gap: 14px; }
+        .box-card {
+          display: grid;
+          grid-template-columns: 116px 1fr;
+          align-items: center;
+          text-align: left;
+          padding: 20px 18px;
+          column-gap: 8px;
+        }
+        .gift { margin: 0 auto; }
+        .moon { width: 38px; height: 38px; top: 208px; right: 18px; }
+        .hero { padding-top: 22px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .box-card:not(.open) .gift { animation: none; }
+        .letter, .wish, .gift .lid, .gift .bow { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="moon" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <header class="topbar">
+        <div class="signature"><small>De parte de</small>Cristian Gomez</div>
+        <button class="music-btn" id="musicBtn" type="button" aria-pressed="false">
+          <span class="note" aria-hidden="true">♪</span><span id="musicLabel">Música</span>
+        </button>
+      </header>
+
+      <section class="hero">
+        <p class="for">Para mis compañeros de trabajo</p>
+        <h1>Feliz Año Nuevo</h1>
+        <p class="year">2027</p>
+        <p class="sub">
+          Gracias por hacer cada turno un poco más fácil. Esta tarjeta lleva
+          tres deseos para ustedes: ábranlos uno a uno.
+        </p>
+        <p class="hint">Toca las tres cajas 🎁</p>
+        <p class="progress" aria-live="polite">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="progressText">0 de 3 cajas abiertas</span>
+        </p>
+      </section>
+
+      <section class="boxes" aria-label="Tres cajas con deseos">
+        <button class="box-card" type="button" aria-expanded="false"
+                style="--box:#8e2f45; --lid:#a83a54"
+                data-wish="salud">
+          <span class="gift" aria-hidden="true">
+            <span class="glow"></span><span class="bow"></span>
+            <span class="lid"></span><span class="body"></span>
+          </span>
+          <span>
+            <span class="box-label">Salud</span>
+            <span class="box-action" style="display:block">Toca para abrir</span>
+            <span class="wish" style="display:block">
+              Que el 2027 les traiga mucha salud y energía, para ustedes y
+              para sus familias. Eso es lo primero, siempre.
+            </span>
+          </span>
+        </button>
+
+        <button class="box-card" type="button" aria-expanded="false"
+                style="--box:#14655e; --lid:#1a7d74"
+                data-wish="equipo">
+          <span class="gift" aria-hidden="true">
+            <span class="glow"></span><span class="bow"></span>
+            <span class="lid"></span><span class="body"></span>
+          </span>
+          <span>
+            <span class="box-label">Buen equipo</span>
+            <span class="box-action" style="display:block">Toca para abrir</span>
+            <span class="wish" style="display:block">
+              Que sigamos apoyándonos en cada turno, en los días tranquilos
+              y en los de más trabajo, como el gran equipo que somos.
+            </span>
+          </span>
+        </button>
+
+        <button class="box-card" type="button" aria-expanded="false"
+                style="--box:#2c3e7d; --lid:#3a50a0"
+                data-wish="exitos">
+          <span class="gift" aria-hidden="true">
+            <span class="glow"></span><span class="bow"></span>
+            <span class="lid"></span><span class="body"></span>
+          </span>
+          <span>
+            <span class="box-label">Éxitos</span>
+            <span class="box-action" style="display:block">Toca para abrir</span>
+            <span class="wish" style="display:block">
+              Que este año les traiga cosas buenas dentro y fuera del
+              trabajo, y que cada uno cumpla lo que se proponga.
+            </span>
+          </span>
+        </button>
+      </section>
+
+      <section class="letter" id="letter" aria-hidden="true">
+        <div class="sparkle" aria-hidden="true">✦ ✦ ✦</div>
+        <h2>Queridos compañeros</h2>
+        <p>
+          Gracias por los turnos compartidos, por la ayuda en los días de
+          más trabajo y por las risas entre el horno y el mostrador.
+          Trabajar con ustedes hace que todo sea más llevadero.
+        </p>
+        <p>
+          Les deseo un 2027 con salud, tranquilidad y muchas cosas buenas
+          para ustedes y sus familias. ¡A por un gran año, equipo!
+        </p>
+        <div class="sign">Cristian Gomez</div>
+
+        <div class="actions">
+          <button class="btn btn-gold" id="copyBtn" type="button">Copiar mensaje</button>
+          <button class="btn btn-ghost" id="fireBtn" type="button">Lanzar fuegos artificiales</button>
+        </div>
+        <p class="copied" id="copiedMsg" aria-live="polite">Mensaje copiado, listo para pegar ✓</p>
+      </section>
+    </div>
+
+    <div class="skyline" aria-hidden="true"></div>
+
+    <script>
+      (function () {
+        "use strict";
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------- fireworks + stars ---------- */
+        var canvas = document.getElementById("sky");
+        var ctx = canvas.getContext("2d");
+        var W = 0, H = 0, stars = [], rockets = [], sparks = [];
+        var COLORS = ["#f2cf7e", "#ff8fa3", "#9fd8d2", "#a8b8ff", "#ffd166", "#c3a6ff", "#ffffff"];
+
+        function resize() {
+          W = canvas.width = window.innerWidth;
+          H = canvas.height = window.innerHeight;
+          stars = [];
+          var n = Math.min(190, Math.floor(W * H / 9000));
+          for (var i = 0; i < n; i++) {
+            stars.push({
+              x: Math.random() * W,
+              y: Math.random() * H * 0.85,
+              r: Math.random() * 1.4 + 0.3,
+              p: Math.random() * Math.PI * 2,
+              s: 0.4 + Math.random() * 1.2
+            });
+          }
+        }
+        window.addEventListener("resize", resize);
+        resize();
+
+        function launch(x, targetY) {
+          rockets.push({
+            x: x != null ? x : W * (0.12 + Math.random() * 0.76),
+            y: H + 6,
+            vy: -(H * 0.011 + Math.random() * 3),
+            targetY: targetY != null ? targetY : H * (0.14 + Math.random() * 0.34),
+            color: COLORS[Math.floor(Math.random() * COLORS.length)]
+          });
+        }
+        function explode(x, y, color) {
+          var count = 70 + Math.floor(Math.random() * 40);
+          for (var i = 0; i < count; i++) {
+            var a = (Math.PI * 2 * i) / count + Math.random() * 0.12;
+            var v = 1.6 + Math.random() * 3.6;
+            sparks.push({
+              x: x, y: y,
+              vx: Math.cos(a) * v,
+              vy: Math.sin(a) * v,
+              life: 1,
+              decay: 0.008 + Math.random() * 0.01,
+              color: Math.random() < 0.22 ? "#ffffff" : color,
+              r: 1.2 + Math.random() * 1.8
+            });
+          }
+        }
+        function burst(n) {
+          for (var i = 0; i < n; i++) {
+            (function (d) {
+              setTimeout(function () { launch(); }, d);
+            })(i * 240);
+          }
+        }
+
+        var t = 0;
+        function frame() {
+          t += 0.016;
+          ctx.clearRect(0, 0, W, H);
+          for (var i = 0; i < stars.length; i++) {
+            var st = stars[i];
+            ctx.globalAlpha = 0.35 + 0.6 * Math.abs(Math.sin(t * st.s + st.p));
+            ctx.fillStyle = "#fff6dd";
+            ctx.beginPath();
+            ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+
+          rockets = rockets.filter(function (r) {
+            r.y += r.vy;
+            r.vy += 0.045;
+            ctx.fillStyle = r.color;
+            ctx.beginPath();
+            ctx.arc(r.x, r.y, 2.4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 0.35;
+            ctx.fillRect(r.x - 1, r.y, 2, 14);
+            ctx.globalAlpha = 1;
+            if (r.y <= r.targetY || r.vy >= -1) {
+              explode(r.x, r.y, r.color);
+              return false;
+            }
+            return true;
+          });
+
+          sparks = sparks.filter(function (s) {
+            s.x += s.vx;
+            s.y += s.vy;
+            s.vx *= 0.985;
+            s.vy = s.vy * 0.985 + 0.035;
+            s.life -= s.decay;
+            if (s.life <= 0) return false;
+            ctx.globalAlpha = Math.max(0, s.life);
+            ctx.fillStyle = s.color;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+            return true;
+          });
+          ctx.globalAlpha = 1;
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+
+        if (!reduced) {
+          burst(3);
+          setInterval(function () {
+            if (document.visibilityState === "visible" && Math.random() < 0.75) launch();
+          }, 3400);
+        }
+
+        /* ---------- music (WebAudio, starts on a tap) ---------- */
+        var audioCtx = null, musicOn = false, musicTimer = null, noteIdx = 0;
+        // Gentle New Year melody in C major (original phrase, bell-like).
+        var MELODY = [
+          [523.25, 1], [659.25, 1], [783.99, 1], [659.25, 1],
+          [880.0, 1.5], [783.99, 0.5], [659.25, 1], [587.33, 1],
+          [523.25, 1], [587.33, 1], [659.25, 1], [523.25, 1],
+          [587.33, 2], [0, 1],
+          [523.25, 1], [659.25, 1], [783.99, 1], [1046.5, 1],
+          [987.77, 1.5], [880.0, 0.5], [783.99, 1], [659.25, 1],
+          [587.33, 1], [659.25, 1], [587.33, 1], [493.88, 1],
+          [523.25, 3], [0, 1]
+        ];
+        var BEAT = 430;
+
+        function playNote(freq, beats) {
+          if (!freq) return;
+          var now = audioCtx.currentTime;
+          [1, 2].forEach(function (mult, i) {
+            var osc = audioCtx.createOscillator();
+            var gain = audioCtx.createGain();
+            osc.type = i === 0 ? "triangle" : "sine";
+            osc.frequency.value = freq * mult;
+            var peak = i === 0 ? 0.16 : 0.045;
+            var dur = Math.max(0.5, beats * BEAT / 1000 * 1.15);
+            gain.gain.setValueAtTime(0, now);
+            gain.gain.linearRampToValueAtTime(peak, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+            osc.connect(gain).connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + dur + 0.05);
+          });
+          // soft low harmony root every phrase start
+          if (noteIdx % 7 === 0) {
+            var osc2 = audioCtx.createOscillator();
+            var gain2 = audioCtx.createGain();
+            osc2.type = "sine";
+            osc2.frequency.value = 130.81;
+            gain2.gain.setValueAtTime(0, now);
+            gain2.gain.linearRampToValueAtTime(0.05, now + 0.05);
+            gain2.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+            osc2.connect(gain2).connect(audioCtx.destination);
+            osc2.start(now);
+            osc2.stop(now + 1.9);
+          }
+        }
+        function scheduleNext() {
+          if (!musicOn) return;
+          var item = MELODY[noteIdx % MELODY.length];
+          playNote(item[0], item[1]);
+          noteIdx++;
+          musicTimer = setTimeout(scheduleNext, item[1] * BEAT);
+        }
+        var musicBtn = document.getElementById("musicBtn");
+        var musicLabel = document.getElementById("musicLabel");
+        function setMusic(on) {
+          if (on) {
+            if (!audioCtx) {
+              var AC = window.AudioContext || window.webkitAudioContext;
+              if (!AC) return;
+              audioCtx = new AC();
+            }
+            if (audioCtx.state === "suspended") audioCtx.resume();
+            musicOn = true;
+            scheduleNext();
+          } else {
+            musicOn = false;
+            if (musicTimer) clearTimeout(musicTimer);
+          }
+          musicBtn.setAttribute("aria-pressed", String(musicOn));
+          musicLabel.textContent = musicOn ? "Pausar música" : "Música";
+        }
+        musicBtn.addEventListener("click", function () { setMusic(!musicOn); });
+
+        /* ---------- boxes ---------- */
+        var cards = Array.prototype.slice.call(document.querySelectorAll(".box-card"));
+        var dots = Array.prototype.slice.call(document.querySelectorAll(".dots i"));
+        var progressText = document.getElementById("progressText");
+        var letter = document.getElementById("letter");
+        var opened = 0;
+
+        cards.forEach(function (card) {
+          card.addEventListener("click", function () {
+            if (card.classList.contains("open")) return;
+            card.classList.add("open");
+            card.setAttribute("aria-expanded", "true");
+            var action = card.querySelector(".box-action");
+            if (action) action.textContent = "Abierta ✓";
+            opened++;
+            dots.forEach(function (d, i) { d.classList.toggle("on", i < opened); });
+            progressText.textContent =
+              opened === 3
+                ? "¡Las tres abiertas! 🎆"
+                : opened + " de 3 cajas abiertas";
+            if (!musicOn) setMusic(true);
+            var rect = card.getBoundingClientRect();
+            launch(rect.left + rect.width / 2, Math.max(90, rect.top - 30));
+            if (opened === 3) {
+              setTimeout(function () {
+                letter.classList.add("show");
+                letter.setAttribute("aria-hidden", "false");
+                burst(reduced ? 1 : 6);
+                letter.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+              }, 650);
+            }
+          });
+        });
+
+        /* ---------- actions ---------- */
+        var MESSAGE =
+          "¡Feliz Año Nuevo, compañeros! 🎆 Gracias por los turnos compartidos, " +
+          "por la ayuda en los días de más trabajo y por las risas entre el horno " +
+          "y el mostrador. Les deseo un 2027 con mucha salud, tranquilidad y cosas " +
+          "buenas para ustedes y sus familias. ¡A por un gran año, equipo! — Cristian Gomez";
+        var copiedMsg = document.getElementById("copiedMsg");
+        document.getElementById("copyBtn").addEventListener("click", function () {
+          function done() {
+            copiedMsg.classList.add("show");
+            setTimeout(function () { copiedMsg.classList.remove("show"); }, 3200);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(MESSAGE).then(done, function () { fallback(); });
+          } else {
+            fallback();
+          }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = MESSAGE;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+          }
+        });
+        document.getElementById("fireBtn").addEventListener("click", function () {
+          burst(reduced ? 2 : 7);
+          if (!musicOn) setMusic(true);
+        });
+      })();
+    </script>
+  </body>
+</html>
